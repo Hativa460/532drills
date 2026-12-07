@@ -8,6 +8,7 @@ function StartPage({ onStart }) {
         <header className="page-logos">
           <img src="/src/assets/media/logo-left.png" alt="סמל יחידה" />
           <img src="/src/assets/media/logo-right.png" alt="סמל יחידה" />
+          <img className="gapa-symbol" src="/src/assets/media/GapaSymbol.png" alt="סמל יחידה" />
         </header>
 
         <div className="hero-content">

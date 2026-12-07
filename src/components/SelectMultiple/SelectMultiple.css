@@ -1,140 +1,292 @@
 #select-multiple {
-  margin-top: 5%;
   width: 100%;
+  min-height: calc(100dvh - 68px);
   display: flex;
+  flex-direction: column;
   justify-content: center;
+  align-items: center;
   direction: rtl;
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  font-family: inherit;
+  box-sizing: border-box;
+  padding: 8px 14px 24px;
 }
 
-.question-container {
+#select-multiple *,
+#select-multiple button {
+  font-family: inherit;
+}
+
+#select-multiple .question-container {
   width: 100%;
-  max-width: 400px;
-  padding: 20px;
+  max-width: 365px;
+  padding: 6px 4px;
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
   align-items: center;
 }
 
-.question-header {
+#select-multiple .question-header {
   text-align: center;
-  margin-bottom: 20px;
+  margin-bottom: 14px;
   display: flex;
   flex-direction: column;
   justify-content: center;
 }
 
-.question-title {
-  color: #5c2d13;
-  font-size: 28px;
-  font-family: RubikDistressed, sans-serif;
-  margin: 0 0 10px;
-  font-weight: 300;
+#select-multiple .question-title {
+  color: #2b1a0e;
+  font-size: 44px;
+  font-weight: 800;
+  line-height: 1.1;
+  margin: 70px 0 5px 0;
+  -webkit-text-stroke: 0.9px currentColor;
 }
 
-.question-subtitle {
-  color: #6d3b1e;
-  font-size: 17px;
-  margin-top: 10px;
+/* קונטיינר נקי וצר יותר באותו סגנון וצבע כמו השאלה הפתוחה */
+#select-multiple .options-container {
+  width: 90%;
+  background-color: rgba(255, 250, 238, 0.564);
+  border: 2.5px solid #2b2108;
+  padding: 18px 14px 16px;
+  border-radius: 16px;
+  margin-bottom: 20px;
+  box-shadow:
+    0 6px 0 #8f6d3b,
+    0 12px 24px rgba(0, 0, 0, 0.22);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+#select-multiple .question-subtitle {
+  color: #2b1a0e;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.32;
+  margin: 0 0 2px 0;
   text-align: center;
 }
 
-.options-container {
-  width: 80%;
-  margin: 10px;
-  background-color: #ffffff33;
-  border: #ceb394 solid 2px;
-  padding: 20px;
-  border-radius: 20px;
-  box-shadow: 0 12px 35px rgba(74, 50, 31, 0.45);
-}
-
-.option-card {
+/* כפתור רגיל בצבע ניטרלי שמתאים לקונטיינר */
+#select-multiple .option-card {
+  position: relative;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  background-color: #99a897bd;
-  border-radius: 18px;
-  padding: 8px 18px;
-  margin-bottom: 14px;
-  cursor: pointer;
-  transition: .2s;
-  box-shadow: 0 4px 10px rgba(92, 45, 19, .15);
-  border: 3px solid transparent;
-}
-
-.option-card:active {
-  transform: scale(.97);
-}
-
-.option-text {
-  color: white;
-  font-size: 15px;
-  font-weight: bold;
-  width: 80%;
-}
-
-.checkbox {
-  width: 24px;
-  height: 24px;
-  border-radius: 10px;
-  border: 3px solid white;
-  display: flex;
   justify-content: center;
-  align-items: center;
-  color: white;
-  font-size: 22px;
-  font-weight: bold;
-  flex-shrink: 0;
-}
-
-.selected {
-  border: 2px solid #a1480d;
-  box-shadow: 0 0 15px rgba(161, 85, 13, 0.219);
-}
-
-.correct {
-  border-color: #2e7d32 !important;
-  background: rgba(179, 241, 160, .95);
-}
-
-.correct .option-text {
-  color: #000;
-}
-
-.correct .checkbox {
-  border-color: #2e7d32;
-  color: #2e7d32;
-  background: white;
-}
-
-.wrong {
-  border-color: #c62828 !important;
-  background: rgba(247, 83, 83, .95);
-}
-
-.wrong .checkbox {
-  border-color: white;
-}
-
-.submit-btn,
-.move-on {
-  background-color: #5c7d57;
-  color: white;
-  font-size: 20px;
-  font-weight: bold;
-  border: none;
+  background-color: #ece0c8;
+  color: #2b1a0e;
   border-radius: 12px;
-  padding: 12px 30px;
+  padding: 12px 14px;
   cursor: pointer;
-  transition: transform .18s ease, background-color .18s ease, box-shadow .18s ease;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+  transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease;
+  box-shadow: 0 3px 6px rgba(43, 26, 14, 0.14);
+  border: 2px solid #b59c72;
+  box-sizing: border-box;
   -webkit-tap-highlight-color: transparent;
 }
 
-.submit-btn:active,
-.move-on:active {
-  transform: scale(.93);
-  background: #8f5d3e;
+#select-multiple .option-card.has-studs {
+  margin-top: 4px;
+}
+
+#select-multiple .option-card:active {
+  transform: scale(0.98);
+}
+
+#select-multiple .option-text {
+  color: #2b1a0e;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.25;
+  width: 100%;
+  text-align: center;
+}
+
+#select-multiple .selected-check {
+  font-weight: 900;
+  margin-left: 4px;
+}
+
+/* 4 בליטות לגו שמופיעות כשהאפשרות נבחרת / נבדקת */
+#select-multiple .option-lego-studs {
+  position: absolute;
+  top: -7px;
+  left: 0;
+  width: 100%;
+  padding: 0 16px;
+  display: flex;
+  justify-content: space-evenly;
+  align-items: center;
+  box-sizing: border-box;
+  pointer-events: none;
+}
+
+#select-multiple .option-lego-studs span {
+  display: block;
+  width: 22px;
+  height: 6px;
+  flex-shrink: 0;
+  border: 2px solid #1f1908;
+  border-bottom: none;
+  border-radius: 4px 4px 0 0;
+}
+
+/* בחירה לפני ההגשה — הופך לקוביית לגו כחולה */
+#select-multiple .option-card.selected {
+  background-color: #0350ae;
+  color: #ffffff;
+  border: 2.5px solid #1f1908;
+  transform: translateY(-2px);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.35),
+    0 5px 0 #002d66,
+    0 8px 14px rgba(0, 0, 0, 0.24);
+}
+
+#select-multiple .option-card.selected .option-text {
+  color: #ffffff;
+}
+
+#select-multiple .option-card.selected .option-lego-studs span {
+  background-color: #0055bf;
+}
+
+/* תשובה נכונה שנבחרה — ירוק לגו מלא */
+#select-multiple .option-card.correct {
+  background-color: #2e7d32 !important;
+  color: #ffffff !important;
+  border: 2.5px solid #143d17 !important;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.3),
+    0 5px 0 #143d17,
+    0 8px 14px rgba(0, 0, 0, 0.24);
+}
+
+#select-multiple .option-card.correct .option-text {
+  color: #ffffff !important;
+}
+
+#select-multiple .option-card.correct .option-lego-studs span {
+  background-color: #2e7d32;
+}
+
+/* תשובה שגויה שנבחרה — אדום לגו מלא */
+#select-multiple .option-card.wrong {
+  background-color: #c91a09 !important;
+  color: #ffffff !important;
+  border: 2.5px solid #6e0c03 !important;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.25),
+    0 5px 0 #6e0c03,
+    0 8px 14px rgba(0, 0, 0, 0.24);
+}
+
+#select-multiple .option-card.wrong .option-text {
+  color: #ffffff !important;
+}
+
+#select-multiple .option-card.wrong .option-lego-studs span {
+  background-color: #c91a09;
+}
+
+/* כפתור הגש / המשך צהוב בסגנון לגו */
+#select-multiple .submit-btn,
+#select-multiple .move-on {
+  position: relative;
+  min-width: 190px;
+  background: linear-gradient(180deg, #ffd426 0%, #eab308 100%);
+  color: #1f1908;
+  font-size: 24px;
+  font-weight: 800;
+  -webkit-text-stroke: 0.5px currentColor;
+  border: 2.5px solid #2b2108;
+  border-radius: 12px;
+  padding: 10px 34px;
+  margin-top: 4px;
+  cursor: pointer;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.6),
+    0 5px 0 #9a7400,
+    0 8px 16px rgba(0, 0, 0, 0.25);
+  transition: transform 0.14s ease, box-shadow 0.14s ease, filter 0.14s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#select-multiple .btn-lego-studs {
+  position: absolute;
+  top: -8px;
+  left: 0;
+  width: 100%;
+  padding: 0 16px;
+  display: flex;
+  justify-content: space-evenly;
+  align-items: center;
+  box-sizing: border-box;
+  pointer-events: none;
+}
+
+#select-multiple .btn-lego-studs span {
+  display: block;
+  width: 22px;
+  height: 7px;
+  flex-shrink: 0;
+  background-color: #ffd426;
+  border: 2px solid #2b2108;
+  border-bottom: none;
+  border-radius: 4px 4px 0 0;
+}
+
+#select-multiple .submit-btn:hover:not(:disabled),
+#select-multiple .move-on:hover {
+  filter: brightness(1.04);
+  transform: translateY(-2px);
+}
+
+#select-multiple .submit-btn:active:not(:disabled),
+#select-multiple .move-on:active {
+  transform: translateY(3px) scale(0.97);
+  box-shadow:
+    inset 0 2px 4px rgba(0, 0, 0, 0.22),
+    0 2px 0 #9a7400;
+}
+
+#select-multiple .submit-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+
+
+
+
+
+#select-multiple .nav-buttons-row {
+  width: 100%;
+  display: flex !important;
+  flex-direction: row !important;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+}
+
+#select-multiple .nav-buttons-row.has-prev .submit-btn,
+#select-multiple .nav-buttons-row.has-prev .move-on {
+  flex: 1 1 0 !important;
+  width: auto !important;
+  min-width: 0 !important;
+  padding-left: 10px !important;
+  padding-right: 10px !important;
+  font-size: 19px !important;
+  white-space: nowrap;
+}
+
+#select-multiple .nav-buttons-row.has-prev .btn-lego-studs {
+  padding: 0 6px;
+}
+
+#select-multiple .nav-buttons-row.has-prev .btn-lego-studs span {
+  width: 12px;
+  height: 6px;
 }

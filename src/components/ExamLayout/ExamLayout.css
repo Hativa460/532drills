@@ -1,0 +1,42 @@
+@font-face {
+  font-family: "bold-txt";
+  src: url("/src/assets/fonts/MPLUS1p-Regular.ttf");
+}
+
+.exam-page {
+    width: 100vw;
+    height: 100vh;
+    background-image: url('/src/assets/media/brown-bg.png');
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    font-family: "bold-txt";
+}
+
+/* סמלי היחידות בראש העמוד */
+.page-logos {
+  position: absolute;
+  top: 2.2%;
+  left: 7%;
+  right: 7%;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  
+  z-index: 2;
+}
+
+.page-logos img {
+  width: 59px;
+  height: 45px;
+  object-fit: contain;
+}
+
+.exam-content {
+  width: 100%;
+  max-width: 440px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}

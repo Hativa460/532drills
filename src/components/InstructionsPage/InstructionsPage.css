@@ -80,7 +80,7 @@
   text-align: center;
   font-size: clamp(20px, 3.5vw, 14px);
   font-family: "bold-txt";
-  line-height: 1.45;
+  line-height: 1;
 }
 
 .instructions-text p {
@@ -99,7 +99,7 @@
 
 .lego-ready-button {
   position: relative;
-  top: 100px; 
+  top: 25px; 
   z-index: 2;
   margin: 0;
   min-width: 166px;

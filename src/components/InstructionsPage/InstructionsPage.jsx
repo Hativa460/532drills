@@ -1,4 +1,3 @@
-
 import "./InstructionsPage.css";
 import soldierImage from "/src/assets/media/standing-solider.png"
 
@@ -10,6 +9,7 @@ import soldierImage from "/src/assets/media/standing-solider.png"
         <header className="page-logos">
           <img src="/src/assets/media/logo-left.png" alt="סמל יחידה" />
           <img src="/src/assets/media/logo-right.png" alt="סמל יחידה" />
+          <img className="gapa-symbol" src="/src/assets/media/GapaSymbol.png" alt="סמל יחידה" />
         </header>
 
         <div className="speech-bubble">
@@ -21,9 +21,10 @@ import soldierImage from "/src/assets/media/standing-solider.png"
             </p>
 
             <p>
-              כאן תבחן על הידע שרכשתם
+              כאן תבחנו על הידע שרכשתם
               <br />
               באימון המתקדם.
+              <br />
             </p>
 
             <p>
@@ -32,6 +33,14 @@ import soldierImage from "/src/assets/media/standing-solider.png"
               תפקיד, לכל תפקיד יש מבחן
               <br />
               נפרד משלו.
+            </p>
+
+            <p>
+             יש 9 שאלות במבחן.
+              <br />
+              עליך לענות על כל השאלות
+              <br />
+              במלואן בצורה הטובה ביותר.
             </p>
 
             <p className="ready-question">

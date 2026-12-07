@@ -1,4 +1,176 @@
-.start-screen{
+/* .start-screen{
+  width: 100vw;
+  height: 100vh;
+  background-image: url('/src/assets/media/brown-bg.png');
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+}
+
+
+.page-logos {
+  position: absolute;
+  top: 2.2%;
+  left: 5%;
+  right: 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  z-index: 999999;
+}
+
+.page-logos img {
+  width: auto !important;
+  max-width: 20vw !important;
+  height: 75px !important; 
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.page-logos img {
+  width: 15vw;
+  height: 65px;
+  object-fit: contain;
+}
+
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  width: 100%;
+  height: 50%;
+  padding: clamp(5px, 1vh, 5px) 1px 0;
+}
+
+
+.hero-title {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+
+  margin: 0;
+  padding: 0;
+
+  color: #050505;
+  font-size: clamp(50px, 7.5vw, 35px);
+  font-weight: 400;
+  line-height: 1.2;
+  text-align: center;
+  font-family: "bold-txt";
+  text-shadow: 3px 2px 2px rgb(0 0 0 / 30%);
+}
+
+
+.start-button {
+  display: block;
+  width: clamp(170px, 73vw, 200px);
+  margin-top: clamp(38px, 7vh, 58px);
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  transition: transform 160ms ease;
+}
+
+.start-button img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.start-button:active {
+  transform: scale(0.96);
+  transform: translateY(4px);
+}
+
+.start-button:focus-visible {
+  outline: 3px solid #3265a8;
+  outline-offset: 5px;
+  border-radius: 8px;
+}
+
+
+.tank-container {
+  position: absolute;
+  z-index: 1;
+
+  right: -20px;
+  bottom: -40px;
+
+  width: 90%;
+
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+
+  overflow: hidden;
+}
+
+.hero-tank {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  height: auto;
+
+  flex-shrink: 0;
+  object-fit: contain;
+  object-position: bottom right;
+
+  transform: translateX(4%);
+}
+
+
+@media (max-width: 380px) {
+  .page-logos img {
+    width: 25px;
+    height: 25px;
+  }
+
+  .hero-content {
+    padding-top: 20vh;
+  }
+
+  .hero-title {
+    font-size: 27px;
+    gap: 7px;
+  }
+
+  .start-button {
+    width: 170px;
+    margin-top: 38px;
+  }
+
+  .tank-container {
+    width: 80%;
+    height: 31%;
+  }
+}
+
+
+@media (min-height: 800px) and (max-width: 599px) {
+  .hero-content {
+    padding-top: 19vh;
+  }
+
+  .tank-container {
+    height: 45%;
+  }
+}
+ */
+
+
+
+ .start-screen {
   width: 100vw;
   height: 100vh;
   background-image: url('/src/assets/media/brown-bg.png');
@@ -10,20 +182,25 @@
 .page-logos {
   position: absolute;
   top: 2.2%;
-  left: 7%;
-  right: 7%;
-
+  left: 5%;
+  right: 5%;
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  
-  z-index: 2;
+  gap: 6px;
+  z-index: 999999;
 }
 
 .page-logos img {
-  width: 65px;
-  height: 55px;
+  width: auto !important; 
+  max-width: 17vw !important; 
+  height: 62px !important;
   object-fit: contain;
+  flex-shrink: 0;
+}
+
+/* הסמל השמאלי נשאר משמאל, השני והשלישי מוצמדים לימין */
+.page-logos img:nth-child(2) {
+  margin-left: auto;
 }
 
 /* אזור הכותרת והכפתור */
@@ -36,7 +213,8 @@
   align-items: center;
 
   width: 100%;
-  padding: clamp(125px, 21vh, 175px) 16px 0;
+  height: 50%;
+  padding: clamp(5px, 1vh, 5px) 1px 0;
 }
 
 /* כותרת הלומדה */
@@ -124,8 +302,8 @@
 /* טלפונים צרים */
 @media (max-width: 380px) {
   .page-logos img {
-    width: 25px;
-    height: 25px;
+    height: 46px !important;
+    max-width: 17vw !important;
   }
 
   .hero-content {
@@ -158,4 +336,3 @@
     height: 45%;
   }
 }
-

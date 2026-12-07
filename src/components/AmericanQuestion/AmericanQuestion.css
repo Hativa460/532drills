@@ -1,118 +1,253 @@
 #american {
-  margin-top: 10%;
   width: 100%;
+  min-height: calc(100dvh - 68px);
   display: flex;
   flex-direction: column;
+  justify-content: center;
   align-items: center;
   direction: rtl;
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  font-family: inherit;
+  box-sizing: border-box;
+  padding: 68px 14px 24px;
 }
 
-.question-container {
+#american *,
+#american button {
+  font-family: inherit;
+}
+
+#american .question-container {
   display: flex;
   flex-direction: column;
   align-items: center;
-  width: 100%;
-  max-width: 400px;
-  padding: 20px;
+  width: 90%;
+  max-width: 365px;
+  padding: 6px 4px;
   box-sizing: border-box;
 }
 
-.question-header {
+#american .question-header {
   text-align: center;
-  margin-bottom: 25px;
+  margin-bottom: 14px;
   display: flex;
   flex-direction: column;
   justify-content: center;
 }
 
-.question-title {
-  color: #5c2d13;
-  font-size: 28px;
-  font-family: RubikDistressed, sans-serif;
-  margin: 0 0 10px 0;
-  font-weight: 300;
+#american .question-title {
+  color: #2b1a0e;
+  font-size: 44px;
+  font-weight: 800;
+  line-height: 1.1;
+  margin: 0 0 5px 0;
+  -webkit-text-stroke: 0.9px currentColor;
 }
 
-.question-subtitle {
-  color: #6d3b1e;
-  font-size: 20px;
+/* קונטיינר נקי ללא בליטות לגו */
+#american .answers-grid {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin-bottom: 20px;
+  background-color: rgba(255, 250, 238, 0.564);
+  border: 2.5px solid #2b2108;
+  padding: 18px 14px 16px;
+  border-radius: 16px;
+  box-shadow:
+    0 6px 0 #8f6d3b,
+    0 12px 24px rgba(0, 0, 0, 0.22);
+  box-sizing: border-box;
+}
+
+#american .question-subtitle {
+  color: #2b1a0e;
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.32;
+  margin: 0 0 2px 0;
   text-align: center;
-  line-height: 1.4;
-  margin: 0;
-  font-weight: 500;
 }
 
-.answers-grid {
-  display: grid;
-  gap: 15px;
-  margin-bottom: 30px;
-  background-color: #ffffff33;
-  border: #ceb394 solid 2px;
-  padding: 20px;
-  border-radius: 20px;
-  box-shadow: 0 12px 35px rgba(74, 50, 31, 0.45);
-}
-
-.answer-card {
-  background-color: #99a897bd;
-  color: #ffffff;
-  font-size: 16px;
-  font-weight: bold;
-  border: 2px solid transparent;
-  border-radius: 20px;
-  min-height: 65px;
-  padding: 10px;
+/* כרטיס תשובה במצב ניטרלי */
+#american .answer-card {
+  position: relative;
+  width: 100%;
+  background-color: #ece0c8;
+  color: #2b1a0e;
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.3;
+  border: 2px solid #b59c72;
+  border-radius: 12px;
+  min-height: 58px;
+  padding: 12px 14px;
   cursor: pointer;
-  box-shadow: 0 4px 10px rgba(92, 45, 19, 0.15);
-  transition: transform .2s ease,
-              box-shadow .2s ease,
-              background-color .2s ease;
+  box-shadow: 0 3px 6px rgba(43, 26, 14, 0.14);
+  transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease;
   display: flex;
   justify-content: center;
   align-items: center;
   text-align: center;
-}
-
-.answer-card:hover:not(:disabled) {
-  transform: translateY(-3px);
-  box-shadow: 0 6px 15px rgba(92, 45, 19, 0.25);
-}
-
-.answer-card:disabled {
-  cursor: not-allowed;
-}
-
-.answer-card.correct-ans {
-  background-color: rgb(179, 241, 160) !important;
-  color: black !important;
-  border-color: #1b5e20 !important;
-}
-
-.answer-card.wrong-ans {
-  background-color: rgb(247, 83, 83) !important;
-  color: white !important;
-  border-color: #b71c1c !important;
-}
-
-.move-on {
-  background-color: #5c7d57;
-  color: white;
-  font-size: 20px;
-  font-weight: bold;
-  border: none;
-  border-radius: 12px;
-  padding: 12px 30px;
-  cursor: pointer;
-  transition: transform .18s ease,
-              background-color .18s ease,
-              box-shadow .18s ease;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+  box-sizing: border-box;
   -webkit-tap-highlight-color: transparent;
 }
 
-.move-on.pressed {
-  transform: scale(.92);
-  background-color: #8f5d3e;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+#american .answer-card.has-studs {
+  margin-top: 4px;
+}
+
+#american .answer-card:hover:not(:disabled) {
+  transform: translateY(-2px);
+  background-color: #e4d4b5;
+}
+
+#american .answer-card:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+#american .answer-card:disabled {
+  cursor: not-allowed;
+}
+
+/* 4 בליטות לגו לקוביית התשובה שנבחרה */
+#american .card-lego-studs {
+  position: absolute;
+  top: -7px;
+  left: 0;
+  width: 100%;
+  padding: 0 16px;
+  display: flex;
+  justify-content: space-evenly;
+  align-items: center;
+  box-sizing: border-box;
+  pointer-events: none;
+}
+
+#american .card-lego-studs span {
+  display: block;
+  width: 22px;
+  height: 6px;
+  flex-shrink: 0;
+  border: 2px solid #1f1908;
+  border-bottom: none;
+  border-radius: 4px 4px 0 0;
+}
+
+/* תשובה נכונה — ירוק לגו מלא */
+#american .answer-card.correct-ans {
+  background-color: #2e7d32 !important;
+  color: #ffffff !important;
+  border: 2.5px solid #143d17 !important;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.3),
+    0 5px 0 #143d17,
+    0 8px 14px rgba(0, 0, 0, 0.24);
+}
+
+#american .answer-card.correct-ans .card-lego-studs span {
+  background-color: #2e7d32;
+}
+
+/* תשובה שגויה — אדום לגו מלא */
+#american .answer-card.wrong-ans {
+  background-color: #c91a09 !important;
+  color: #ffffff !important;
+  border: 2.5px solid #6e0c03 !important;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.25),
+    0 5px 0 #6e0c03,
+    0 8px 14px rgba(0, 0, 0, 0.24);
+}
+
+#american .answer-card.wrong-ans .card-lego-studs span {
+  background-color: #c91a09;
+}
+
+/* כפתור המשך צהוב בסגנון לגו */
+#american .move-on {
+  position: relative;
+  min-width: 190px;
+  background: linear-gradient(180deg, #ffd426 0%, #eab308 100%);
+  color: #1f1908;
+  font-size: 24px;
+  font-weight: 800;
+  -webkit-text-stroke: 0.5px currentColor;
+  border: 2.5px solid #2b2108;
+  border-radius: 12px;
+  padding: 10px 34px;
+  margin-top: 4px;
+  cursor: pointer;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.6),
+    0 5px 0 #9a7400,
+    0 8px 16px rgba(0, 0, 0, 0.25);
+  transition: transform 0.14s ease, box-shadow 0.14s ease, filter 0.14s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#american .btn-lego-studs {
+  position: absolute;
+  top: -8px;
+  left: 0;
+  width: 100%;
+  padding: 0 16px;
+  display: flex;
+  justify-content: space-evenly;
+  align-items: center;
+  box-sizing: border-box;
+  pointer-events: none;
+}
+
+#american .btn-lego-studs span {
+  display: block;
+  width: 22px;
+  height: 7px;
+  flex-shrink: 0;
+  background-color: #ffd426;
+  border: 2px solid #2b2108;
+  border-bottom: none;
+  border-radius: 4px 4px 0 0;
+}
+
+#american .move-on:hover {
+  filter: brightness(1.04);
+  transform: translateY(-2px);
+}
+
+#american .move-on:active,
+#american .move-on.pressed {
+  transform: translateY(3px) scale(0.97);
+  box-shadow:
+    inset 0 2px 4px rgba(0, 0, 0, 0.22),
+    0 2px 0 #9a7400;
+}
+
+
+#american .nav-buttons-row {
+  width: 100%;
+  display: flex !important;
+  flex-direction: row !important;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+}
+
+#american .nav-buttons-row.has-prev .move-on {
+  flex: 1 1 0 !important;
+  width: auto !important;
+  min-width: 0 !important;
+  padding-left: 10px !important;
+  padding-right: 10px !important;
+  font-size: 19px !important;
+  white-space: nowrap;
+}
+
+#american .nav-buttons-row.has-prev .btn-lego-studs {
+  padding: 0 6px;
+}
+
+#american .nav-buttons-row.has-prev .btn-lego-studs span {
+  width: 12px;
+  height: 6px;
 }

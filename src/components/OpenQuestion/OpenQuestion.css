@@ -1,168 +1,350 @@
 #open-question {
-  margin-top: 5%;
   width: 100%;
+  min-height: calc(100dvh - 68px);
   display: flex;
   flex-direction: column;
   align-items: center;
   direction: rtl;
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  font-family: inherit;
+  box-sizing: border-box;
+  padding: 0 14px 24px;
 }
 
-.question-container {
+#open-question *,
+#open-question textarea,
+#open-question button {
+  font-family: inherit;
+}
+
+
+#open-question .question-header {
+  width: 100%;
+  max-width: 420px;
+  text-align: center;
+  margin-top: 100px;
+  margin-bottom: -105px;
+}
+
+#open-question .question-title {
+  color: #2b1a0e;
+  font-size: 50px;
+  font-weight: 800;
+  line-height: 1.1;
+  margin: 0 0 20px 0;
+  -webkit-text-stroke: 0.9px currentColor;
+}
+
+#open-question .question-subtitle {
+  color: #2b1a0e;
+  font-size: 25px;
+  font-weight: 700;
+  text-align: center;
+  line-height: 1.3;
+   margin-bottom: 60px;
+}
+
+#open-question .question-body {
+  flex: 1;
+  width: 90%;
+  max-width: 370px;
   display: flex;
   flex-direction: column;
+  justify-content: center;
   align-items: center;
-  width: 100%;
-  max-width: 450px;
-  padding: 20px;
-  box-sizing: border-box;
 }
 
-.question-header {
-  text-align: center;
-  margin-bottom: 20px;
-}
 
-.question-title {
-  color: #5c2d13;
-  font-size: 28px;
-  font-family: RubikDistressed, sans-serif;
-  margin: 0 0 10px 0;
-}
-
-.question-subtitle {
-  color: #6d3b1e;
-  font-size: 20px;
-  text-align: center;
-  line-height: 1.4;
-  margin: 0;
-}
-
-.open-form, .feedback-container {
+#open-question .open-form,
+#open-question .feedback-container {
   display: flex;
   flex-direction: column;
   width: 100%;
-  gap: 15px;
-  background-color: #ffffff33;
-  border: #ceb394 solid 2px;
-  padding: 20px;
-  border-radius: 20px;
-  box-shadow: 0 12px 35px rgba(74, 50, 31, 0.45);
+  gap: 24px;
+  background-color: rgba(255, 250, 238, 0.564);
+  border: 2.5px solid #2b2108;
+  padding: 26px 18px 22px;
+  border-radius: 16px;
+  box-shadow:
+    0 6px 0 #8f6d3b,
+    0 12px 24px rgba(0, 0, 0, 0.22);
   box-sizing: border-box;
 }
 
-.answer-textarea {
+/* שורת בליטות לגו מחולקת שווה בתוך הרוחב של האלמנט */
+#open-question .lego-studs {
+  position: absolute;
+  top: -8px;
+  left: 0;
   width: 100%;
-  padding: 12px;
+  padding: 0 18px;
+  display: flex;
+  justify-content: space-evenly;
+  align-items: center;
+  box-sizing: border-box;
+  pointer-events: none;
+}
+
+#open-question .lego-studs span {
+  display: block;
+  width: 24px;
+  height: 7px;
+  flex-shrink: 0;
+  border: 2px solid #2b2108;
+  border-bottom: none;
+  border-radius: 4px 4px 0 0;
+}
+
+#open-question .white-studs {
+  padding: 0 24px;
+}
+
+#open-question .white-studs span {
+  width: 30px;
+  height: 8px;
+  background-color: #ffffff;
+}
+
+#open-question .yellow-studs span {
+  background-color: #ffd426;
+}
+
+/* הריבוע הלבן של התשובה כקוביית לגו */
+#open-question .lego-textarea-box {
+  position: relative;
+  width: 100%;
+}
+
+#open-question .answer-textarea {
+  width: 100%;
+  min-height: 155px;
+  padding: 14px;
   border-radius: 12px;
-  border: 1px solid #ceb394;
-  font-size: 16px;
+  border: 2.5px solid #2b2108;
+  background-color: #ffffff;
+  color: #1f1908;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.4;
   resize: vertical;
   box-sizing: border-box;
   outline: none;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.9),
+    0 5px 0 #b89b6a,
+    0 8px 14px rgba(0, 0, 0, 0.16);
+  transition: box-shadow 0.14s ease, border-color 0.14s ease;
 }
 
-.submit-ans-btn, .move-on {
-  background-color: #5c7d57;
-  color: white;
-  font-size: 18px;
-  font-weight: bold;
-  border: none;
-  border-radius: 12px;
-  padding: 12px 30px;
-  cursor: pointer;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
-  align-self: center;
+#open-question .answer-textarea::placeholder {
+  font-family: inherit;
+  color: #6b6357;
 }
 
-.submit-ans-btn:hover, .move-on:hover {
-  background-color: #4c6647;
+#open-question .answer-textarea:focus {
+  border-color: #0055bf;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.9),
+    0 5px 0 #003b85,
+    0 0 0 3px rgba(0, 85, 191, 0.2);
 }
 
-.result-box {
+/* חיווי קצר אחרי הגשה */
+#open-question .result-badge {
   width: 100%;
-  padding: 12px;
-  border-radius: 12px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 2px solid #2b2108;
   text-align: center;
-  font-weight: bold;
-  font-size: 18px;
+  font-size: 19px;
+  font-weight: 800;
   box-sizing: border-box;
 }
 
-.result-box.correct-ans {
-  background-color: rgb(179, 241, 160);
-  color: #1b5e20;
+#open-question .result-badge.correct-ans {
+  background-color: #2e7d32;
+  color: #ffffff;
 }
 
-.result-box.wrong-ans {
-  background-color: rgb(247, 83, 83);
-  color: white;
+#open-question .result-badge.wrong-ans {
+  background-color: #c91a09;
+  color: #ffffff;
 }
 
-/* עיצוב ה-Overlay שמחשיך את כל המסך מאחור */
+/* כפתור הגש תשובה / המשך צהוב בסגנון לגו */
+#open-question .submit-ans-btn {
+  position: relative;
+  min-width: 210px;
+  background: linear-gradient(180deg, #ffd426 0%, #eab308 100%);
+  color: #1f1908;
+  font-size: 24px;
+  font-weight: 800;
+  -webkit-text-stroke: 0.5px currentColor;
+  border: 2.5px solid #2b2108;
+  border-radius: 12px;
+  padding: 11px 34px;
+  margin-top: 4px;
+  cursor: pointer;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.6),
+    0 5px 0 #9a7400,
+    0 8px 16px rgba(0, 0, 0, 0.25);
+  transition: transform 0.14s ease, box-shadow 0.14s ease, filter 0.14s ease;
+  align-self: center;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#open-question .submit-ans-btn:hover {
+  filter: brightness(1.04);
+  transform: translateY(-2px);
+}
+
+#open-question .submit-ans-btn:active {
+  transform: translateY(3px) scale(0.97);
+  box-shadow:
+    inset 0 2px 4px rgba(0, 0, 0, 0.22),
+    0 2px 0 #9a7400;
+}
+
+/* --- Overlay בועת דיבור של חייל הלגו --- */
 .modal-overlay {
   position: fixed;
-  top: 0;
-  left: 0;
+  inset: 0;
   width: 100vw;
-  height: 100vh;
-  background-color: rgba(0, 0, 0, 0.7); /* מסך חשוך שקוף */
+  height: 100dvh;
+  background-color: rgba(0, 0, 0, 0.58);
   display: flex;
   justify-content: center;
   align-items: center;
   z-index: 9999;
+  padding: 16px;
+  box-sizing: border-box;
+  font-family: inherit;
 }
 
-.modal-content {
-  background-color: #fff;
-  padding: 30px;
-  border-radius: 20px;
-  width: 90%;
-  max-width: 400px;
-  text-align: center;
+.soldier-overlay-stage {
   position: relative;
-  box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+  width: 100%;
+  max-width: 410px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   direction: rtl;
+}
+
+.speech-bubble-box {
+  position: relative;
+  width: 85%;
+  height: 45vh;
+  background-color: #4f6732;
+  color: #fffdf5;
+  border: 2.5px solid #263315;
+  border-radius: 18px;
+  padding: 70px 5px 24px;
+  text-align: center;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.2),
+    0 8px 0 #2d3b19,
+    0 16px 28px rgba(0, 0, 0, 0.4);
+  box-sizing: border-box;
+}
+
+/* חץ בועת הדיבור שמצביע לכיוון החייל */
+.speech-bubble-box::after {
+  content: "";
+  position: absolute;
+  bottom: -18px;
+  right: 54px;
+  width: 24px;
+  height: 24px;
+  background-color: #4f6732;
+  border-right: 2.5px solid #263315;
+  border-bottom: 2.5px solid #263315;
+  transform: rotate(45deg);
 }
 
 .close-btn {
   position: absolute;
   top: 10px;
-  left: 10px; /* בצד שמאל כי זה עברית */
-  background: none;
-  border: none;
+  left: 12px;
+  background: #c91a09;
+  color: #ffffff;
+  border: 2px solid #2b2108;
+  border-radius: 8px;
+  width: 34px;
+  height: 34px;
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 3px 0 #6e0c03;
+  z-index: 2;
+}
+
+.speech-bubble-box h3 {
+  margin: 0 0 12px 0;
+  color: #ffe05d;
   font-size: 24px;
-  font-weight: bold;
-  cursor: pointer;
-  color: #333;
+  font-weight: 800;
+  line-height: 1.25;
 }
 
-.close-btn:hover {
-  color: #b71c1c;
+.speech-bubble-box p {
+  margin: 0;
+  color: #fffdf5;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.45;
 }
 
-.modal-content h3 {
-  margin-top: 0;
-  color: #5c2d13;
+.lego-soldier-wrap {
+  width: 100%;
+  display: flex;
+  justify-content: flex-start;
+  padding-right: 14px;
+  margin-top: 10px;
+  min-height: 120px;
 }
 
-.modal-content p {
-  color: #444;
-  font-size: 16px;
-  line-height: 1.5;
-  margin: 15px 0 25px 0;
+.lego-soldier-img {
+  position: absolute;
+  height: 280px;
+  width: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.45));
+  top: 47vh;
+  left: 53vw;
 }
 
-.modal-next-btn {
-  background-color: #5c7d57;
-  color: white;
-  border: none;
-  padding: 10px 20px;
-  font-size: 16px;
-  border-radius: 10px;
-  cursor: pointer;
+
+
+
+
+
+
+#open-question .nav-buttons-row {
+  width: 100%;
+  display: flex !important;
+  flex-direction: row !important;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-top: 6px;
 }
 
-.modal-next-btn:hover {
-  background-color: #4c6647;
+#open-question .nav-buttons-row.has-prev .submit-ans-btn {
+  flex: 1 1 0 !important;
+  width: auto !important;
+  min-width: 0 !important;
+  padding: 9px 10px !important;
+  font-size: 19px !important;
+  white-space: nowrap;
+}
+
+#open-question .nav-buttons-row.has-prev .lego-studs {
+  padding: 0 6px;
+}
+
+#open-question .nav-buttons-row.has-prev .lego-studs span {
+  width: 12px;
+  height: 6px;
 }

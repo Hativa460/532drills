@@ -38,7 +38,6 @@ function App() {
      )}
      {page === "selection" && (
       <SelectionPage onSelection={handleSelection}/>
-      // <OpenQuestion questionNum={1}/>
      )}
     </>
   )

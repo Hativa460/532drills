@@ -1,0 +1,420 @@
+#sequence {
+  width: 100%;
+  min-height: calc(100dvh - 64px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  direction: rtl;
+  font-family: inherit;
+  box-sizing: border-box;
+  padding: 10px 12px 18px;
+  z-index: 9999;
+}
+
+#sequence *,
+#sequence button {
+  font-family: inherit;
+}
+
+#sequence .question-container {
+  width: 100%;
+  max-width: 365px;
+  padding: 2px 4px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+#sequence .question-header {
+  text-align: center;
+  margin-bottom: 8px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 3px;
+}
+
+#sequence .question-title {
+  color: #2b1a0e;
+  font-size: 36px;
+  line-height: 1.08;
+  margin: 50px 0 5px 0;
+  -webkit-text-stroke: 0.9px currentColor;
+}
+
+#sequence .question-directions {
+  color: #2b1a0e;
+  font-size: 17px;
+  -webkit-text-stroke: 0.7px currentColor;
+  line-height: 1.25;
+  margin-top: 20px;
+}
+
+
+#sequence .container {
+  width: 90%;
+  background-color: rgba(255, 250, 238, 0.564);
+  border: 2.5px solid #2b2108;
+  padding: 20px 11px 12px;
+  padding: 14px 14px 16px;
+  border-radius: 16px;
+  margin-bottom: 12px;
+  box-shadow:
+    0 5px 0 #8f6d3b,
+    0 10px 20px rgba(0, 0, 0, 0.22);
+  box-sizing: border-box;
+}
+
+#sequence .question-subtitle {
+  color: #2b1a0e;
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1.22;
+  margin: 10px 0 25px 0;
+  text-align: center;
+}
+
+
+/* רשת 2x2 ברירת מחדל (4 שלבים) */
+#sequence .steps {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+/* כשיש 5 שלבים — 3 עמודות קומפקטיות כדי שלא יגלוש למטה */
+#sequence .steps.five-steps {
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px 8px;
+}
+
+/* ריבוע שלב — ברירת מחדל קו מקווקו + בליטות לגו מקווקוות למעלה */
+#sequence .step-box {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  width: 100%;
+  background-color: #f5eedc;
+  color: #2b1a0e;
+  border: 2px dashed #7d633b;
+  border-radius: 13px;
+  padding: 9px 5px 5px;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.18;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  box-sizing: border-box;
+  transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#sequence .steps.five-steps .step-box {
+  aspect-ratio: auto;
+  min-height: 76px;
+  padding: 10px 4px 6px;
+  font-size: 11.5px;
+  border-radius: 11px;
+}
+
+#sequence .step-box:active {
+  transform: scale(0.97);
+}
+
+#sequence .placeholder {
+  color: #6b5432;
+  font-size: 16px;
+  font-weight: 800;
+}
+
+#sequence .steps.five-steps .placeholder {
+  font-size: 13.5px;
+}
+
+/* בליטות לגו למעלה על ריבועי השלבים */
+#sequence .slot-lego-studs {
+  position: absolute;
+  top: -7px;
+  left: 0;
+  width: 100%;
+  padding: 0 9px;
+  display: flex;
+  justify-content: space-evenly;
+  align-items: center;
+  box-sizing: border-box;
+  pointer-events: none;
+}
+
+#sequence .slot-lego-studs span {
+  display: block;
+  width: 17px;
+  height: 6px;
+  flex-shrink: 0;
+  border-bottom: none;
+  border-radius: 4px 4px 0 0;
+}
+
+#sequence .steps.five-steps .slot-lego-studs {
+  padding: 0 5px;
+}
+
+#sequence .steps.five-steps .slot-lego-studs span {
+  width: 12px;
+  height: 5px;
+}
+
+/* בליטות מקווקוות לריבוע ריק */
+#sequence .slot-lego-studs.dashed-studs span {
+  background-color: #f5eedc;
+  border: 2px dashed #7d633b;
+  border-bottom: none;
+}
+
+/* בליטות מלאות כשיש תוכן / משוב */
+#sequence .slot-lego-studs.solid-studs span {
+  border: 2px solid #1f1908;
+  border-bottom: none;
+}
+
+/* ריבוע שכבר שובץ בו שלב */
+#sequence .step-box.filled {
+  background-color: #ece0c8;
+  color: #2b1a0e;
+  border: 2px solid #2b2108;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.65),
+    0 3px 0 #8f6d3b,
+    0 6px 12px rgba(0, 0, 0, 0.18);
+}
+
+#sequence .step-box.filled .slot-lego-studs span {
+  background-color: #ece0c8;
+}
+
+/* משוב אחרי הגשה — ירוק / אדום לגו מלא */
+#sequence .step-box.correct {
+  background-color: #2e7d32 !important;
+  color: #ffffff !important;
+  border: 2.5px solid #143d17 !important;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.3),
+    0 4px 0 #143d17,
+    0 6px 12px rgba(0, 0, 0, 0.22);
+}
+
+#sequence .step-box.correct .slot-lego-studs span {
+  background-color: #2e7d32;
+}
+
+#sequence .step-box.wrong {
+  background-color: #c91a09 !important;
+  color: #ffffff !important;
+  border: 2.5px solid #6e0c03 !important;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.25),
+    0 4px 0 #6e0c03,
+    0 6px 12px rgba(0, 0, 0, 0.22);
+}
+
+#sequence .step-box.wrong .slot-lego-studs span {
+  background-color: #c91a09;
+}
+
+/* קונטיינר אופציות לרוחב בשורה אחת */
+#sequence .options-container {
+  width: 100%;
+  background-color: rgba(255, 250, 238, 0.92);
+  border: 2.5px solid #2b2108;
+  padding: 13px 7px 9px;
+  border-radius: 15px;
+  margin-bottom: 12px;
+  box-shadow:
+    0 5px 0 #8f6d3b,
+    0 10px 20px rgba(0, 0, 0, 0.22);
+  box-sizing: border-box;
+  overflow: visible;
+}
+
+#sequence .options {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: stretch;
+  gap: 5px;
+}
+
+/* אפשרות אנכית צרה לרוחב */
+#sequence .option {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 98px;
+  background-color: #ece0c8;
+  color: #2b1a0e;
+  border: 2px solid #b59c72;
+  border-radius: 10px;
+  padding: 7px 3px;
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1.2;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  box-sizing: border-box;
+  box-shadow: 0 2px 5px rgba(43, 26, 14, 0.14);
+  transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#sequence .option:active {
+  transform: scale(0.97);
+}
+
+/* אפשרות נבחרת — קוביית לגו כחולה */
+#sequence .option.selected {
+  background-color: #0055bf;
+  color: #ffffff;
+  border: 2.5px solid #1f1908;
+  transform: translateY(-2px);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.35),
+    0 4px 0 #002d66,
+    0 6px 12px rgba(0, 0, 0, 0.22);
+}
+
+#sequence .option.selected .option-lego-studs span {
+  background-color: #0055bf;
+}
+
+#sequence .option-lego-studs {
+  position: absolute;
+  top: -6px;
+  left: 0;
+  width: 100%;
+  padding: 0 4px;
+  display: flex;
+  justify-content: space-evenly;
+  align-items: center;
+  box-sizing: border-box;
+  pointer-events: none;
+}
+
+#sequence .option-lego-studs span {
+  display: block;
+  width: 11px;
+  height: 5px;
+  flex-shrink: 0;
+  border: 2px solid #1f1908;
+  border-bottom: none;
+  border-radius: 3px 3px 0 0;
+}
+
+/* כפתור הגש / המשך צהוב בסגנון לגו */
+#sequence .submit-btn,
+#sequence .move-on {
+  position: relative;
+  min-width: 175px;
+  background: linear-gradient(180deg, #ffd426 0%, #eab308 100%);
+  color: #1f1908;
+  font-size: 21px;
+  font-weight: 800;
+  -webkit-text-stroke: 0.5px currentColor;
+  border: 2.5px solid #2b2108;
+  border-radius: 11px;
+  padding: 8px 30px;
+  margin-top: 2px;
+  cursor: pointer;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.6),
+    0 4px 0 #9a7400,
+    0 7px 14px rgba(0, 0, 0, 0.24);
+  transition: transform 0.14s ease, box-shadow 0.14s ease, filter 0.14s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#sequence .btn-lego-studs {
+  position: absolute;
+  top: -7px;
+  left: 0;
+  width: 100%;
+  padding: 0 16px;
+  display: flex;
+  justify-content: space-evenly;
+  align-items: center;
+  box-sizing: border-box;
+  pointer-events: none;
+}
+
+#sequence .btn-lego-studs span {
+  display: block;
+  width: 20px;
+  height: 6px;
+  flex-shrink: 0;
+  background-color: #ffd426;
+  border: 2px solid #2b2108;
+  border-bottom: none;
+  border-radius: 4px 4px 0 0;
+}
+
+#sequence .submit-btn:hover:not(:disabled),
+#sequence .move-on:hover {
+  filter: brightness(1.04);
+  transform: translateY(-2px);
+}
+
+#sequence .submit-btn:active:not(:disabled),
+#sequence .move-on:active {
+  transform: translateY(3px) scale(0.97);
+  box-shadow:
+    inset 0 2px 4px rgba(0, 0, 0, 0.22),
+    0 2px 0 #9a7400;
+}
+
+#sequence .submit-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+
+
+
+
+
+
+
+
+
+#sequence .nav-buttons-row {
+  width: 100%;
+  display: flex !important;
+  flex-direction: row !important;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+}
+
+#sequence .nav-buttons-row.has-prev .submit-btn,
+#sequence .nav-buttons-row.has-prev .move-on {
+  flex: 1 1 0 !important;
+  width: auto !important;
+  min-width: 0 !important;
+  padding-left: 10px !important;
+  padding-right: 10px !important;
+  font-size: 19px !important;
+  white-space: nowrap;
+}
+
+#sequence .nav-buttons-row.has-prev .btn-lego-studs {
+  padding: 0 6px;
+}
+
+#sequence .nav-buttons-row.has-prev .btn-lego-studs span {
+  width: 12px;
+  height: 6px;
+}
