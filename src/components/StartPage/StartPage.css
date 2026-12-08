@@ -8,9 +8,10 @@
 
 .start-screen {
   position: relative;
-  background-image: url('/src/assets/media/brown-bg.png');
+  /* background-image: url('/src/assets/media/brown-bg.png');
   background-size: 100% 100%;
-  background-repeat: no-repeat;
+  background-repeat: no-repeat; */
+  background-color: rgb(243, 220, 186);
   width: 100%;
   max-width: 100%;
   min-height: 100dvh;
@@ -89,8 +90,8 @@
   align-items: center;
   gap: 8px;
   position: relative;
-  margin-top: clamp(12px, 3dvh, 36px);
-  font-size: clamp(2rem, 8vw, 3.2rem);
+  margin-top: clamp(12px, 25dvh, 36px);
+  font-size: clamp(2.6rem, 8vw, 3.2rem);
   line-height: 1.15;
   z-index: 2;
   color: #050505;
@@ -133,19 +134,17 @@
 
 /* הטנק בתחתית */
 .tank-container {
-  position: relative; /* או absolute בתוך קונטיינר עם overflow: hidden */
+  position: relative;
   z-index: 1;
   width: 100%;
   max-width: 100%;
   margin-top: auto;
-  padding-right: 0;
   display: flex;
   align-items: flex-end;
-  justify-content: flex-end;
+  justify-content: flex-end; /* מצמיד לצד ימין; לשמאל שמים flex-start */
   overflow: hidden;
   pointer-events: none;
 }
-
 
 .hero-tank {
   display: block;
@@ -155,8 +154,7 @@
   height: auto;
   flex-shrink: 0;
   object-fit: contain;
-  object-position: bottom right;
-  transform: translateX(6%);
+  transform: translateX(29%); /* מגדילים/מקטינים את האחוז לפי כמה שרוצים שייכנס לצד */
 }
 
 
