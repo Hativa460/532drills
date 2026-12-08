@@ -11,10 +11,11 @@
   /* background-image: url('/src/assets/media/brown-bg.png');
   background-size: 100% 100%;
   background-repeat: no-repeat; */
-  background-color: rgb(243, 220, 186);
+  background-color: #f2d9a6;
   width: 100%;
   max-width: 100%;
   min-height: 100dvh;
+  box-sizing: border-box;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -23,7 +24,6 @@
   padding-bottom: calc(env(safe-area-inset-bottom) + 16px);
   padding-inline: 16px;
   overflow-x: hidden;
-  box-sizing: border-box;
 }
 
 /* סמלי היחידות בראש העמוד */
@@ -90,7 +90,8 @@
   align-items: center;
   gap: 8px;
   position: relative;
-  margin-top: clamp(12px, 25dvh, 36px);
+  /* margin-top: clamp(12px, 25dvh, 36px); */
+  margin-top: clamp(22px, 25dvh, 76px); 
   font-size: clamp(2.6rem, 8vw, 3.2rem);
   line-height: 1.15;
   z-index: 2;
@@ -154,7 +155,7 @@
   height: auto;
   flex-shrink: 0;
   object-fit: contain;
-  transform: translateX(29%); /* מגדילים/מקטינים את האחוז לפי כמה שרוצים שייכנס לצד */
+  transform: translateX(39%); /* מגדילים/מקטינים את האחוז לפי כמה שרוצים שייכנס לצד */
 }
 
 

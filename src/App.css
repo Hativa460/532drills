@@ -9,7 +9,7 @@
   
 }
 
-html,
+/* html,
 body,
 #root {
   margin: 0;
@@ -17,6 +17,17 @@ body,
   width: 100%;
   overflow: hidden;
   overscroll-behavior: none; 
+} */
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100dvh;
+  background-color: #f2d9a6; 
+  overflow-x: hidden;
+  overscroll-behavior: none;
 }
 
 html {
@@ -24,7 +35,6 @@ html {
 }
 
 body {
-  /* font-family: Arial, Helvetica, sans-serif; */
   font-family: "bold-txt";
   background-color: #f3f3f3;
   color: #111;
