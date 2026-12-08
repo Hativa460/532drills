@@ -1,9 +1,6 @@
 .selection-screen{
   width: 100vw;
   height: 100vh;
-  /* background-image: url('/src/assets/media/brown-bg.png');
-  background-size: 100% 100%;
-  background-repeat: no-repeat; */
   font-family: "bold-txt";
 }
 
@@ -11,8 +8,8 @@
 /* מיכל ראשי */
 .role-selection-container {
   width: 100%;
-  max-width: 380px;
-  min-height: 650px;
+  max-width: 400px;
+  min-height: 500px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -25,15 +22,18 @@
 
 /* כותרת */
 .title {
+  width: 80%;
   font-family: "bold-txt";
+  font-size: clamp(1.375rem, 6.9vw, 2rem); 
+  /* font-size: 27px; */
   direction: rtl;
   position: absolute;
   top: 12%;
-  left: 50%;
+  left: 40%;
   transform: translate(-50%, -50%);
   color: #000000;
-  line-height: 1.1;
-  -webkit-text-stroke: 0.6px currentColor;
+  line-height: 1;
+  -webkit-text-stroke: 0.4px currentColor;
 }
 
 .bricks-container {
@@ -86,7 +86,7 @@
 
 /* גוף הקובייה */
 .brick-body {
-  height: 90px;
+  height: 70px;
   border-radius: 6px;
   display: flex;
   align-items: center;
@@ -153,13 +153,13 @@
 /* מיקום דמות הלגו בתחתית */
 .character-container {
   position: absolute;
-  top: 60%;
-  right: 29%;
+  top: 67%;
+  right: 39%;
 }
 
 .character-image {
-  width: 300px;
-  height: 400px;
+  width: 250px;
+  height: 330px;
   object-fit: contain;
   transition: opacity 0.2s ease;
 }

@@ -30,17 +30,16 @@
   font-size: 50px;
   font-weight: 800;
   line-height: 1.1;
-  margin: 0 0 20px 0;
+  margin: 5px 0 15px 0;
   -webkit-text-stroke: 0.9px currentColor;
 }
 
 #open-question .question-subtitle {
   color: #2b1a0e;
   font-size: 25px;
-  font-weight: 700;
   text-align: center;
-  line-height: 1.3;
-   margin-bottom: 60px;
+  line-height: 1.5;
+  margin-bottom: 110px;
 }
 
 #open-question .question-body {

@@ -1,16 +1,5 @@
-/* .start-screen {
-  width: 100vw;
-  height: 100vh;
-  background-image: url('/src/assets/media/brown-bg.png');
-  background-size: 100% 100%;
-  background-repeat: no-repeat;
-} */
-
 .start-screen {
   position: relative;
-  /* background-image: url('/src/assets/media/brown-bg.png');
-  background-size: 100% 100%;
-  background-repeat: no-repeat; */
   background-color: transparent;
   width: 100%;
   max-width: 100%;
@@ -24,6 +13,7 @@
   padding-bottom: calc(env(safe-area-inset-bottom) + 16px);
   padding-inline: 16px;
   overflow-x: hidden;
+  padding: 0;
 }
 
 /* סמלי היחידות בראש העמוד */
@@ -40,7 +30,7 @@
 
 .page-logos img {
   width: auto !important; 
-  max-width: 17vw !important; 
+  max-width: 15vw !important; 
   height: 62px !important;
   object-fit: contain;
   flex-shrink: 0;
@@ -55,48 +45,27 @@
 .hero-content {
   position: relative;
   z-index: 2;
-
   display: flex;
   flex-direction: column;
   align-items: center;
-
   width: 100%;
   height: 50%;
   padding: clamp(5px, 1vh, 5px) 1px 0;
 }
 
-/* כותרת הלומדה */
-/* .hero-title {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-
-  margin: 0;
-  padding: 0;
-
-  color: #050505;
-  font-size: clamp(50px, 7.5vw, 35px);
-  font-weight: 400;
-  line-height: 1.2;
-  text-align: center;
-  font-family: "bold-txt";
-  text-shadow: 3px 2px 2px rgb(0 0 0 / 30%);
-} */
-
 .hero-title {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
+  gap: 15px;
   position: relative;
   /* margin-top: clamp(12px, 25dvh, 36px); */
-  margin-top: clamp(22px, 25dvh, 76px); 
-  font-size: clamp(2.6rem, 8vw, 3.2rem);
+  margin-top: clamp(22px, 30dvh, 86px); 
+  font-size: clamp(2.9rem, 8vw, 3.2rem);
   line-height: 1.15;
   z-index: 2;
   color: #050505;
-  font-weight: 400;
+  /* -webkit-text-stroke: 0.2px currentColor; */
   text-align: center;
   font-family: "bold-txt";
   text-shadow: 3px 2px 2px rgb(0 0 0 / 30%);
@@ -133,16 +102,17 @@
   border-radius: 8px;
 }
 
-/* הטנק בתחתית */
+
 .tank-container {
   position: relative;
   z-index: 1;
   width: 100%;
-  max-width: 100%;
   margin-top: auto;
+  margin-bottom: 0;
+  padding: 0;
   display: flex;
   align-items: flex-end;
-  justify-content: flex-end; /* מצמיד לצד ימין; לשמאל שמים flex-start */
+  justify-content: flex-end;
   overflow: hidden;
   pointer-events: none;
 }
@@ -150,12 +120,13 @@
 .hero-tank {
   display: block;
   width: auto;
-  max-width: min(92%, 440px);
-  max-height: 36dvh;
+  max-width: min(95%, 440px);
+  max-height: 44dvh; 
   height: auto;
   flex-shrink: 0;
   object-fit: contain;
-  transform: translateX(39%); /* מגדילים/מקטינים את האחוז לפי כמה שרוצים שייכנס לצד */
+  object-position: bottom right;
+  transform: translate(42%, 5%);
 }
 
 
