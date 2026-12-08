@@ -1,24 +1,32 @@
 import React, { useState } from 'react';
 import './SelectionPage.css';
+import logoLeft from "../../assets/media/logo-left.png";
+import logoRight from "../../assets/media/logo-right.png";
+import gapaSymbol from "../../assets/media/GapaSymbol.png";
+import startBtn2 from "../../assets/media/lego-btn2.png";
+import gunnerTank from "../../assets/media/solider-gunner.png";
+import loaderTank from "../../assets/media/solider-loader.png";
+import driverTank from "../../assets/media/solider-driver.png";
 
 const ROLES = [
   {
     id: 'gunner',
     title: 'תותחן',
     colorClass: 'blue-brick',
-    image: 'src/assets/media/solider-gunner.png', 
+    // image: 'src/assets/media/solider-gunner.png', 
+    image: gunnerTank
   },
   {
     id: 'loader',
     title: 'טען',
     colorClass: 'red-brick',
-    image: 'src/assets/media/solider-loader.png',
+    image: loaderTank
   },
   {
     id: 'driver',
     title: 'נהג',
     colorClass: 'green-brick',
-    image: 'src/assets/media/solider-driver.png',
+    image: driverTank
   },
 ];
 
@@ -29,10 +37,10 @@ function SelectionPage({ onSelection }) {
     <>
       <div className='selection-screen'>
         <header className="page-logos">
-          <img className="gapa-symbol" src="/src/assets/media/GapaSymbol.png" alt="סמל יחידה" />
-          <img src="/src/assets/media/logo-right.png" alt="סמל יחידה" />
-          <img src="/src/assets/media/logo-left.png" alt="סמל יחידה" />
-        </header>
+          <img className="gapa-symbol" src={gapaSymbol} alt="סמל יחידה" />
+          <img src={logoRight} alt="סמל יחידה" />
+          <img src={logoLeft} alt="סמל יחידה" />
+        </header> 
 
         <h1 className="title">בחר את<span></span> התפקיד שלך:</h1>
 
@@ -68,7 +76,7 @@ function SelectionPage({ onSelection }) {
             aria-label="התחל"
           >
             <img
-              src="/src/assets/media/lego-btn2.png"
+              src={startBtn2}
               alt="התחל"
             />
           </button>

@@ -1,16 +1,21 @@
 import "./InstructionsPage.css";
 import soldierImage from "/src/assets/media/standing-solider.png"
+import logoLeft from "../../assets/media/logo-left.png";
+import logoRight from "../../assets/media/logo-right.png";
+import gapaSymbol from "../../assets/media/GapaSymbol.png";
+import readyBtn from "../../assets/media/lego-btn-ready.png";
 
- function InstructionsPage({ onReady }) {
+
+function InstructionsPage({ onReady }) {
   return (
     <>
       <section className="instructions-screen" dir="rtl">
 
         <header className="page-logos">
-          <img src="/src/assets/media/logo-left.png" alt="סמל יחידה" />
-          <img src="/src/assets/media/logo-right.png" alt="סמל יחידה" />
-          <img className="gapa-symbol" src="/src/assets/media/GapaSymbol.png" alt="סמל יחידה" />
-        </header>
+          <img src={logoLeft} alt="סמל יחידה" />
+          <img src={logoRight} alt="סמל יחידה" />
+          <img className="gapa-symbol" src={gapaSymbol} alt="סמל יחידה" />
+        </header> 
 
         <div className="speech-bubble">
           <div className="instructions-text">
@@ -53,7 +58,8 @@ import soldierImage from "/src/assets/media/standing-solider.png"
             onClick={onReady}
             type="button"
           >
-          <img src="src/assets/media/lego-btn-ready.png" />
+
+          <img src={readyBtn} />
           </button>
 
         </div>

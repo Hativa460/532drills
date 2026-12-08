@@ -1,4 +1,9 @@
 import "./StartPage.css";
+import logoLeft from "../../assets/media/logo-left.png";
+import logoRight from "../../assets/media/logo-right.png";
+import gapaSymbol from "../../assets/media/GapaSymbol.png";
+import startBtn from "../../assets/media/lego-btn-start.png";
+import gunnerTank from "../../assets/media/solider-gunner.png";
 
 function StartPage({ onStart }) {
   return (
@@ -6,10 +11,10 @@ function StartPage({ onStart }) {
       <section className="start-screen" dir="rtl">
 
         <header className="page-logos">
-          <img src="/src/assets/media/logo-left.png" alt="סמל יחידה" />
-          <img src="/src/assets/media/logo-right.png" alt="סמל יחידה" />
-          <img className="gapa-symbol" src="/src/assets/media/GapaSymbol.png" alt="סמל יחידה" />
-        </header>
+          <img src={logoLeft} alt="סמל יחידה" />
+          <img src={logoRight} alt="סמל יחידה" />
+          <img className="gapa-symbol" src={gapaSymbol} alt="סמל יחידה" />
+        </header> 
 
         <div className="hero-content">
           <h1 className="hero-title">
@@ -23,8 +28,9 @@ function StartPage({ onStart }) {
             onClick={onStart}
             aria-label="התחל לומדה"
           >
+
             <img
-              src="/src/assets/media/lego-btn-start.png"
+              src={startBtn}
               alt="התחל לומדה"
             />
           </button>
@@ -33,7 +39,7 @@ function StartPage({ onStart }) {
 
         <div className="tank-container">
           <img
-            src="/src/assets/media/solider-gunner.png"
+            src={gunnerTank}
             alt="טנק"
             className="hero-tank"
           />
