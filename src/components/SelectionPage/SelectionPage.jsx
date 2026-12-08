@@ -13,7 +13,6 @@ const ROLES = [
     id: 'gunner',
     title: 'תותחן',
     colorClass: 'blue-brick',
-    // image: 'src/assets/media/solider-gunner.png', 
     image: gunnerTank
   },
   {

@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import "./OpenQuestion.css";
 import soldierImage from "/src/assets/media/standing-solider.png"
-// const legoSoldierImg = "src/assets/media/standing-solider.png";
+
 
 export default function OpenQuestion({
   questionData,
