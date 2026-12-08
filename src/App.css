@@ -1,23 +1,14 @@
-@font-face {
+/* @font-face {
   font-family: "bold-txt";
   src: url("/src/assets/fonts/MPLUS1p-Regular.ttf");
 }
 
-/* איפוס בסיסי */
 * {
   box-sizing: border-box;
   
 }
 
-/* html,
-body,
-#root {
-  margin: 0;
-  min-height: 100%;
-  width: 100%;
-  overflow: hidden;
-  overscroll-behavior: none; 
-} */
+
 html,
 body,
 #root {
@@ -25,7 +16,6 @@ body,
   padding: 0;
   width: 100%;
   min-height: 100dvh;
-  background-color: #f2d9a6; 
   overflow-x: hidden;
   overscroll-behavior: none;
 }
@@ -51,7 +41,6 @@ img {
   max-width: 100%;
 }
 
-/* מעטפת המסך */
 .page-wrapper {
   min-height: 100vh;
   min-height: 100dvh;
@@ -63,7 +52,7 @@ img {
   background-color: #f3f3f3;
 }
 
-/* מסגרת הלומדה */
+
 .learning-screen {
   position: relative;
   isolation: isolate;
@@ -77,13 +66,13 @@ img {
   background-color: #fff;
 }
 
-/* עיצוב כללי למסכים */
+
 .next-screen {
   padding: 100px 24px 32px;
   text-align: center;
 }
 
-/* התאמה למסכים רחבים */
+
 @media (min-width: 600px) {
   .page-wrapper {
     padding: 28px 16px;
@@ -96,4 +85,69 @@ img {
     min-height: 560px;
     box-shadow: 0 4px 18px rgb(0 0 0 / 8%);
   }
+} */
+
+
+@font-face {
+  font-family: "bold-txt";
+  src: url("./assets/fonts/MPLUS1p-Regular.ttf");
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100dvh;
+  background-color: transparent;
+  overflow-x: hidden;
+  overscroll-behavior: none;
+}
+
+body {
+  font-family: "bold-txt", system-ui, sans-serif;
+  color: #111;
+  background-color: transparent;
+}
+
+button {
+  font: inherit;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+.app-shell {
+  width: 100%;
+  min-height: 100dvh;
+  background-size: cover;
+  background-position: center top;
+  background-repeat: no-repeat;
+  background-color: transparent;
+  overflow-x: hidden;
+}
+
+.page-wrapper {
+  width: 100%;
+  min-height: 100dvh;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background-color: transparent;
+}
+
+.next-screen {
+  padding: 100px 24px 32px;
+  text-align: center;
 }
